@@ -410,8 +410,15 @@ async def start_handler(client, message):
         f"Or add me to a group and use `/play` to open a Bingo lobby there!\n\n"
         f"❓ **New to the game?** Send /help to see the full game rules and instructions."
     )
-    await message.reply_text(welcome_text)
-
+    main_menu = ReplyKeyboardMarkup(
+        [
+            [KeyboardButton("play Bingo 🎮"),KeyboardButton("register 📝")],
+            [KeyboardButton("Deposit 💰"),KeyboardButton("check balance💵")],
+            [KeyboardButton("instruction 📖"),KeyboardButton("invite ✉️")],
+        ],
+        resize_keyboard=True,
+    )
+    await message.reply_text(welcome_text,reply_markup=main_menu)
 
 @app.on_message(filters.command(["play"]) & filters.group)
 async def play_handler(client, message):
