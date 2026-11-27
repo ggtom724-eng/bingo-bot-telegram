@@ -9,7 +9,7 @@ import string
 from dotenv import load_dotenv
 from pyrogram.errors import FloodWait, MessageNotModified
 from pyrogram import Client, filters, idle
-from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery, InlineQuery, InlineQueryResultArticle, InputTextMessageContent, ChosenInlineResult, BotCommand
+from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeyboardMarkup, keyboardButton, CallbackQuery, InlineQuery, InlineQueryResultArticle, InputTextMessageContent, ChosenInlineResult, BotCommand
 from models import GameManager, BingoCard, GameSession
 from utils import format_cell_text, parse_custom_grid
 
