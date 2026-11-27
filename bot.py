@@ -91,7 +91,14 @@ async def support_btn(client, message):
     await message.reply_text("📞 Need help? Contact support or the game admin.")
 
 
-@app.on_message(filters.web_app_data)
+def webapp_data_filter(_, __, message):
+    return bool(getattr(message, "web_app_data", None))
+
+
+web_app_data_filter = filters.create(webapp_data_filter)
+
+
+@app.on_message(web_app_data_filter)
 async def handle_webapp_data(client, message):
     raw = message.web_app_data.data
     try:
